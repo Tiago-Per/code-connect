@@ -1,8 +1,18 @@
 import type { LabelHTMLAttributes } from 'react'
 
+const variants = {
+  default: 'text-lg text-white',
+  muted: 'text-base text-muted',
+}
+
+type LabelProps = LabelHTMLAttributes<HTMLLabelElement> & {
+  variant?: keyof typeof variants
+}
+
 export default function Label({
+  variant = 'default',
   className = '',
   ...rest
-}: LabelHTMLAttributes<HTMLLabelElement>) {
-  return <label className={`text-lg text-white ${className}`} {...rest} />
+}: LabelProps) {
+  return <label className={`${variants[variant]} ${className}`} {...rest} />
 }

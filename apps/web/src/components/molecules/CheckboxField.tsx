@@ -18,7 +18,7 @@ export default function CheckboxField({
   return (
     <div className="flex items-center gap-2">
       <Checkbox id={id} {...inputProps} />
-      <Label htmlFor={id} className="cursor-pointer text-base text-muted">
+      <Label htmlFor={id} variant="muted" className="cursor-pointer">
         {label}
       </Label>
     </div>
