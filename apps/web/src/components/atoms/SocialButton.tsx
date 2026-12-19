@@ -8,11 +8,16 @@ type SocialButtonProps = Omit<
   label: string
   /** Path to the provider's logo. */
   logoSrc: string
+  /** Intrinsic size of the logo, so its space is reserved before it loads. */
+  logoWidth: number
+  logoHeight: number
 }
 
 export default function SocialButton({
   label,
   logoSrc,
+  logoWidth,
+  logoHeight,
   className = '',
   type = 'button',
   ...rest
@@ -23,7 +28,7 @@ export default function SocialButton({
       className={`flex cursor-pointer flex-col items-center gap-1 text-xs text-offwhite hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${className}`}
       {...rest}
     >
-      <img src={logoSrc} alt="" />
+      <img src={logoSrc} alt="" width={logoWidth} height={logoHeight} />
       {label}
     </button>
   )

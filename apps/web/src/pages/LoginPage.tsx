@@ -9,7 +9,7 @@ export default function LoginPage() {
   return (
     <AuthTemplate
       banner={{
-        src: '/bannerlogin.png',
+        src: '/bannerlogin.webp',
         alt: 'Mulher sorrindo diante de um computador, em um ambiente com telas verdes.',
       }}
       title="Login"

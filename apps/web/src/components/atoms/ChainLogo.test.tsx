@@ -8,4 +8,12 @@ describe('ChainLogo', () => {
     expect(image).toHaveAttribute('src', '/symbol.svg')
     expect(image).toHaveAttribute('aria-hidden', 'true')
   })
+
+  it('is loaded with high priority', () => {
+    const { container } = render(<ChainLogo />)
+    expect(container.querySelector('img')).toHaveAttribute(
+      'fetchpriority',
+      'high',
+    )
+  })
 })

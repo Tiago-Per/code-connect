@@ -11,6 +11,7 @@ export default function ChainLogo({ className = '' }: ChainLogoProps) {
       aria-hidden="true"
       width={407}
       height={486}
+      fetchPriority="high"
       className={`pointer-events-none h-auto ${className}`}
     />
   )
