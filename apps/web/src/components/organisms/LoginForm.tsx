@@ -60,7 +60,7 @@ export default function LoginForm({
               />
               <div className="flex items-center justify-between">
                 <CheckboxField label="Lembrar-me" name="remember" defaultChecked />
-                <TextLink href={forgotPasswordHref} className="text-sm">
+                <TextLink to={forgotPasswordHref} className="text-sm">
                   Esqueci a senha
                 </TextLink>
               </div>

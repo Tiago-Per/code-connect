@@ -1,9 +1,10 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
+import { renderWithRouter } from '../../test/renderWithRouter.tsx'
 import AuthSwitchLink from './AuthSwitchLink.tsx'
 
 describe('AuthSwitchLink', () => {
   it('renders the prompt and a link to the other page', () => {
-    render(
+    renderWithRouter(
       <AuthSwitchLink
         prompt="Ainda não tem conta?"
         href="/cadastro"

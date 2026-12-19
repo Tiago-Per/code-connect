@@ -19,7 +19,7 @@ export default function AuthSwitchLink({
     <div className="flex flex-col items-center gap-2 text-center">
       <p className="text-sm">{prompt}</p>
       <TextLink
-        href={href}
+        to={href}
         underline="hover"
         className="flex items-center gap-3 text-lg text-brand"
       >

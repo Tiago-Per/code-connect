@@ -1,10 +1,11 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { renderWithRouter } from '../../test/renderWithRouter.tsx'
 import LoginForm from './LoginForm.tsx'
 
 describe('LoginForm', () => {
   it('renders the fields, social options and sign up link', () => {
-    render(<LoginForm />)
+    renderWithRouter(<LoginForm />)
     expect(screen.getByLabelText('Email ou usuário')).toBeInTheDocument()
     expect(screen.getByLabelText('Senha')).toBeInTheDocument()
     expect(screen.getByRole('checkbox', { name: 'Lembrar-me' })).toBeChecked()
@@ -17,7 +18,7 @@ describe('LoginForm', () => {
 
   it('submits the typed values', async () => {
     const onSubmit = vi.fn()
-    render(<LoginForm onSubmit={onSubmit} />)
+    renderWithRouter(<LoginForm onSubmit={onSubmit} />)
     await userEvent.type(screen.getByLabelText('Email ou usuário'), 'usuario123')
     await userEvent.type(screen.getByLabelText('Senha'), 'segredo')
     await userEvent.click(screen.getByRole('checkbox', { name: 'Lembrar-me' }))
@@ -31,14 +32,14 @@ describe('LoginForm', () => {
 
   it('does not submit while required fields are empty', async () => {
     const onSubmit = vi.fn()
-    render(<LoginForm onSubmit={onSubmit} />)
+    renderWithRouter(<LoginForm onSubmit={onSubmit} />)
     await userEvent.click(screen.getByRole('button', { name: 'Login' }))
     expect(onSubmit).not.toHaveBeenCalled()
   })
 
   it('reports social login choices', async () => {
     const onSocialLogin = vi.fn()
-    render(<LoginForm onSocialLogin={onSocialLogin} />)
+    renderWithRouter(<LoginForm onSocialLogin={onSocialLogin} />)
     await userEvent.click(screen.getByRole('button', { name: 'Github' }))
     expect(onSocialLogin).toHaveBeenCalledWith('github')
   })
