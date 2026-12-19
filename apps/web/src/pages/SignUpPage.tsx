@@ -9,7 +9,7 @@ export default function SignUpPage() {
   return (
     <AuthTemplate
       banner={{
-        src: '/bannercadastro.png',
+        src: '/bannercadastro.webp',
         alt: 'Mulher de óculos usando um notebook, diante de telas verdes com várias pessoas.',
       }}
       title="Cadastro"
