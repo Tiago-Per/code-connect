@@ -2,8 +2,10 @@ import { render } from '@testing-library/react'
 import ChainLogo from './ChainLogo.tsx'
 
 describe('ChainLogo', () => {
-  it('renders a decorative svg hidden from assistive tech', () => {
+  it('renders the decorative symbol hidden from assistive tech', () => {
     const { container } = render(<ChainLogo />)
-    expect(container.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    const image = container.querySelector('img')
+    expect(image).toHaveAttribute('src', '/symbol.svg')
+    expect(image).toHaveAttribute('aria-hidden', 'true')
   })
 })

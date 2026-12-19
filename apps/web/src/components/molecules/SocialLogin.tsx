@@ -14,9 +14,9 @@ const providers: { id: SocialProvider; label: string; logoSrc: string }[] = [
 
 export default function SocialLogin({ onSelect }: SocialLoginProps) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2">
       <Divider>ou entre com outras contas</Divider>
-      <div className="flex justify-center gap-6">
+      <div className="flex items-center justify-center gap-6">
         {providers.map(({ id, label, logoSrc }) => (
           <SocialButton
             key={id}

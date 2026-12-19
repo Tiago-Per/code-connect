@@ -39,37 +39,39 @@ export default function LoginForm({
 
   return (
     <div className="flex flex-col gap-6">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-        <div className="flex flex-col gap-4">
-          <FormField
-            label="Email ou usuário"
-            name="identifier"
-            autoComplete="username"
-            placeholder="usuario123"
-            required
-          />
-          <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-8">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+          <div className="flex flex-col gap-4">
             <FormField
-              label="Senha"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              placeholder="******"
+              label="Email ou usuário"
+              name="identifier"
+              autoComplete="username"
+              placeholder="usuario123"
               required
             />
-            <div className="flex items-center justify-between">
-              <CheckboxField label="Lembrar-me" name="remember" defaultChecked />
-              <TextLink href={forgotPasswordHref} className="text-base">
-                Esqueci a senha
-              </TextLink>
+            <div className="flex flex-col gap-2">
+              <FormField
+                label="Senha"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                placeholder="******"
+                required
+              />
+              <div className="flex items-center justify-between">
+                <CheckboxField label="Lembrar-me" name="remember" defaultChecked />
+                <TextLink href={forgotPasswordHref} className="text-sm">
+                  Esqueci a senha
+                </TextLink>
+              </div>
             </div>
           </div>
-        </div>
-        <Button type="submit" icon={<Icon name="arrow-right" />}>
-          Login
-        </Button>
-      </form>
-      <SocialLogin onSelect={onSocialLogin} />
+          <Button type="submit" icon={<Icon name="arrow-right" />}>
+            Login
+          </Button>
+        </form>
+        <SocialLogin onSelect={onSocialLogin} />
+      </div>
       <AuthSwitchLink
         prompt="Ainda não tem conta?"
         href={signUpHref}

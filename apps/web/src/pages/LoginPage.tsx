@@ -7,10 +7,11 @@ export default function LoginPage() {
     <AuthTemplate
       banner={{
         src: '/bannerlogin.png',
-        alt: 'Mulher sorrindo diante de um computador, em um ambiente com telas verdes. Logo Code Connect.',
+        alt: 'Mulher sorrindo diante de um computador, em um ambiente com telas verdes.',
       }}
       title="Login"
       subtitle="Boas-vindas! Faça seu login."
+      contentWidth="narrow"
     >
       <LoginForm />
     </AuthTemplate>

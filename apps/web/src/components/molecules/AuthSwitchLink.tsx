@@ -16,8 +16,8 @@ export default function AuthSwitchLink({
   icon,
 }: AuthSwitchLinkProps) {
   return (
-    <div className="flex flex-col items-center gap-3 text-center">
-      <p className="text-base">{prompt}</p>
+    <div className="flex flex-col items-center gap-2 text-center">
+      <p className="text-sm">{prompt}</p>
       <TextLink
         href={href}
         underline="hover"

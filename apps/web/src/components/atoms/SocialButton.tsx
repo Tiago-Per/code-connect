@@ -20,10 +20,10 @@ export default function SocialButton({
   return (
     <button
       type={type}
-      className={`flex cursor-pointer flex-col items-center gap-1 text-xs text-white hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${className}`}
+      className={`flex cursor-pointer flex-col items-center gap-1 text-xs text-offwhite hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${className}`}
       {...rest}
     >
-      <img src={logoSrc} alt="" className="size-8 object-contain" />
+      <img src={logoSrc} alt="" />
       {label}
     </button>
   )

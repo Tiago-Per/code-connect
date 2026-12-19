@@ -3,17 +3,26 @@
 @theme {
   --font-sans: "Prompt", ui-sans-serif, system-ui, sans-serif;
 
-  --color-page: #01080e;
-  --color-surface: #171d1f;
-  --color-brand: #81fe88;
-  --color-brand-dark: #6be071;
-  --color-on-brand: #01080e;
-  --color-field: #bebebe;
-  --color-field-text: #3a3f41;
-  --color-muted: #8b9396;
-  --color-decor: #061219;
+  /* Project palette, from the Figma color styles */
+  --color-graphite: #00090e;
+  --color-charcoal: #171d1f;
+  --color-ash: #888888;
+  --color-offwhite: #e1e1e1;
+  --color-mint: #81fe88;
+  --color-mint-dark: #6be071; /* hover state, not in Figma */
+  --color-petrol: #132e35;
+
+  /* Roles: what components use */
+  --color-page: var(--color-graphite);
+  --color-surface: var(--color-charcoal);
+  --color-brand: var(--color-mint);
+  --color-brand-dark: var(--color-mint-dark);
+  --color-on-brand: var(--color-petrol);
+  --color-field: var(--color-ash);
+  --color-field-text: var(--color-charcoal);
+  --color-muted: var(--color-ash);
 }
 
 body {
-  @apply bg-page font-sans text-white antialiased;
+  @apply bg-page font-sans text-offwhite antialiased;
 }

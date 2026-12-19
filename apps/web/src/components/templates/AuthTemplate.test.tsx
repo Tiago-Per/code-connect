@@ -18,6 +18,9 @@ describe('AuthTemplate', () => {
       'src',
       '/banner.png',
     )
+    expect(
+      screen.getByRole('img', { name: 'Code Connect' }),
+    ).toBeInTheDocument()
     expect(screen.getByText('conteúdo')).toBeInTheDocument()
   })
 })

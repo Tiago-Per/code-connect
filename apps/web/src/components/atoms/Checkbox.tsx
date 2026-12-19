@@ -8,7 +8,7 @@ export default function Checkbox({ className = '', ...rest }: CheckboxProps) {
     <span className={`relative inline-flex size-6 shrink-0 ${className}`}>
       <input
         type="checkbox"
-        className="peer size-full cursor-pointer appearance-none rounded-sm border border-brand bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="peer size-full cursor-pointer appearance-none rounded-sm border-2 border-muted bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         {...rest}
       />
       <Icon

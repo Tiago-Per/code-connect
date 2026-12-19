@@ -6,7 +6,7 @@ export default function Input({
 }: InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
-      className={`w-full rounded-sm bg-field px-4 py-2.5 text-field-text placeholder:text-field-text/70 focus-visible:outline-2 focus-visible:outline-brand ${className}`}
+      className={`w-full rounded-sm bg-field px-4 py-2 text-sm text-field-text placeholder:text-field-text focus-visible:outline-2 focus-visible:outline-brand ${className}`}
       {...rest}
     />
   )
