@@ -9,4 +9,9 @@ describe('LoginPage', () => {
     expect(screen.getByLabelText('Email ou usuário')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Login' })).toBeInTheDocument()
   })
+
+  it('names the page in the browser tab', () => {
+    renderWithRouter(<LoginPage />)
+    expect(document.title).toBe('Login | Code Connect')
+  })
 })

@@ -13,4 +13,9 @@ describe('SignUpPage', () => {
       screen.getByRole('button', { name: 'Cadastrar' }),
     ).toBeInTheDocument()
   })
+
+  it('names the page in the browser tab', () => {
+    renderWithRouter(<SignUpPage />)
+    expect(document.title).toBe('Cadastro | Code Connect')
+  })
 })
