@@ -16,4 +16,19 @@ describe('AuthSwitchLink', () => {
       screen.getByRole('link', { name: 'Crie seu cadastro!' }),
     ).toHaveAttribute('href', '/cadastro')
   })
+
+  it('keeps the link working in the inline layout', () => {
+    renderWithRouter(
+      <AuthSwitchLink
+        layout="inline"
+        prompt="Já tem conta?"
+        href="/login"
+        label="Faça seu login!"
+      />,
+    )
+    expect(screen.getByText('Já tem conta?')).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: 'Faça seu login!' }),
+    ).toHaveAttribute('href', '/login')
+  })
 })
