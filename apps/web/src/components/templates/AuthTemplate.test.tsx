@@ -18,6 +18,10 @@ describe('AuthTemplate', () => {
       'src',
       '/banner.png',
     )
+    expect(screen.getByRole('img', { name: 'Banner de teste' })).toHaveAttribute(
+      'fetchpriority',
+      'high',
+    )
     expect(
       screen.getByRole('img', { name: 'Code Connect' }),
     ).toBeInTheDocument()

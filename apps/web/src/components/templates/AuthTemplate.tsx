@@ -33,6 +33,7 @@ export default function AuthTemplate({
           <img
             src={banner.src}
             alt={banner.alt}
+            fetchPriority="high"
             className="absolute inset-0 size-full object-cover"
           />
           <BrandLogo className="absolute bottom-6 left-1/2 -translate-x-1/2 sm:bottom-8" />
