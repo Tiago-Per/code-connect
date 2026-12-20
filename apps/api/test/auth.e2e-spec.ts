@@ -63,7 +63,11 @@ describe('Users and auth (e2e)', () => {
   });
 
   it('rejects an invalid body', async () => {
-    await signUp({ ...credentials, email: 'not-an-email', password: 'short' }).expect(400);
+    await signUp({
+      ...credentials,
+      email: 'not-an-email',
+      password: 'short',
+    }).expect(400);
   });
 
   it('logs in and reads the logged in user', async () => {
@@ -78,7 +82,10 @@ describe('Users and auth (e2e)', () => {
       .expect(200);
 
     expect(me.headers['cache-control']).toBe('no-store');
-    expect(me.body).toMatchObject({ name: 'Ana Souza', email: 'ana@example.com' });
+    expect(me.body).toMatchObject({
+      name: 'Ana Souza',
+      email: 'ana@example.com',
+    });
     expect(me.body).not.toHaveProperty('passwordHash');
   });
 

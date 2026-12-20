@@ -6,7 +6,9 @@ import { AuthGuard } from './auth.guard.js';
 import { IS_PUBLIC_KEY } from './public.decorator.js';
 
 describe('AuthGuard', () => {
-  const jwtService = new JwtService({ secret: 'test-secret-with-at-least-32-characters' });
+  const jwtService = new JwtService({
+    secret: 'test-secret-with-at-least-32-characters',
+  });
 
   function setup(isPublic: boolean, authorization?: string) {
     const request: { headers: Record<string, string>; user?: unknown } = {
@@ -44,7 +46,10 @@ describe('AuthGuard', () => {
   });
 
   it('accepts a valid token and exposes its payload', async () => {
-    const token = await jwtService.signAsync({ sub: 'user-1', email: 'a@b.co' });
+    const token = await jwtService.signAsync({
+      sub: 'user-1',
+      email: 'a@b.co',
+    });
     const { guard, context, request } = setup(false, `Bearer ${token}`);
 
     await expect(guard.canActivate(context)).resolves.toBe(true);

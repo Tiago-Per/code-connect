@@ -7,6 +7,9 @@ export class AccessTokenResponseDto {
   @ApiProperty({ example: 'Bearer' })
   tokenType: 'Bearer';
 
-  @ApiProperty({ description: 'Seconds until the token expires', example: 3600 })
+  @ApiProperty({
+    description: 'Seconds until the token expires',
+    example: 3600,
+  })
   expiresIn: number;
 }

@@ -24,6 +24,8 @@ export class PasswordHasher {
     if (!saltHex || !keyHex) return false;
     const expected = Buffer.from(keyHex, 'hex');
     const actual = await derive(plain, Buffer.from(saltHex, 'hex'));
-    return expected.length === actual.length && timingSafeEqual(expected, actual);
+    return (
+      expected.length === actual.length && timingSafeEqual(expected, actual)
+    );
   }
 }

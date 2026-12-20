@@ -17,7 +17,10 @@ export class AuthService {
     private readonly config: ConfigService,
   ) {}
 
-  async signIn(email: string, password: string): Promise<AccessTokenResponseDto> {
+  async signIn(
+    email: string,
+    password: string,
+  ): Promise<AccessTokenResponseDto> {
     const user = this.usersService.findByEmail(email.toLowerCase());
     // Verify against a dummy hash when the email is unknown, so the response
     // time does not reveal whether the account exists.

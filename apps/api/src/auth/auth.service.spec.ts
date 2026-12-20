@@ -7,7 +7,9 @@ import { AuthService } from './auth.service.js';
 import { PasswordHasher } from './password-hasher.js';
 
 describe('AuthService', () => {
-  const jwtService = new JwtService({ secret: 'test-secret-with-at-least-32-characters' });
+  const jwtService = new JwtService({
+    secret: 'test-secret-with-at-least-32-characters',
+  });
   const config = { get: () => 3600 } as unknown as ConfigService;
   let service: AuthService;
 
